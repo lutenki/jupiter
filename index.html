@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Armanku's Surprise</title>
+<style>
+       body {
+           margin: 0;
+           padding: 0;
+           display: flex;
+           justify-content: center;
+           align-items: center;
+           height: 100vh;
+           background-color: #e0f7fa; /* Daylight blue */
+           font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+           text-align: center;
+           overflow: hidden;
+           transition: background-color 0.8s ease;
+       }
+       /* PAGE 1: FROG STUFF */
+       #page1 {
+           display: flex;
+           flex-direction: column;
+           align-items: center;
+           gap: 20px;
+       }
+       h1 {
+           font-size: 3.5rem;
+           color: #2e7d32;
+           margin-bottom: 10px;
+       }
+       .frog-img {
+           width: 300px;
+           height: auto;
+       }
+       /* SHINY MOVING SUN BUTTON */
+       .sun-button {
+           width: 140px;
+           height: 140px;
+           background: radial-gradient(circle, #fff7ad 0%, #ffeb3b 50%, #fbc02d 100%);
+           border: none;
+           border-radius: 50%;
+           cursor: pointer;
+           font-weight: bold;
+           color: #5d4037;
+           font-size: 1.2rem;
+           box-shadow: 0 0 30px #ffeb3b, 0 0 60px #fbc02d;
+           position: relative;
+           z-index: 10;
+           /* Animations: Floating + Sparkle Pulse */
+           animation: floatSun 3s ease-in-out infinite, sparkle 1.5s infinite alternate;
+           transition: transform 0.2s;
+       }
+       @keyframes floatSun {
+           0%, 100% { transform: translateY(0); }
+           50% { transform: translateY(-20px); }
+       }
+       @keyframes sparkle {
+           0% { filter: brightness(1); box-shadow: 0 0 20px #ffeb3b; }
+           100% { filter: brightness(1.3); box-shadow: 0 0 50px #ffffff, 0 0 80px #ffeb3b; }
+       }
+       /* PAGE 2: JUPITER STUFF (Hidden by default) */
+       #page2 {
+           display: none; /* This keeps Jupiter hidden initially */
+           flex-direction: column;
+           align-items: center;
+           opacity: 0;
+           transition: opacity 1s ease-in;
+       }
+       .jupiter-img {
+           width: 400px;
+           border-radius: 50%;
+           filter: drop-shadow(0 0 30px rgba(255, 171, 64, 0.5));
+           animation: rotateJupiter 20s linear infinite;
+       }
+       @keyframes rotateJupiter {
+           from { transform: rotate(0deg); }
+           to { transform: rotate(360deg); }
+       }
+       .stellar-text {
+           font-size: 4rem;
+           margin-top: 20px;
+           color: #fff;
+           text-shadow: 0 0 10px #ffab40, 0 0 20px #ffab40;
+       }
+       /* Stars background for Page 2 */
+       .stars {
+           position: fixed;
+           top: 0; left: 0; width: 100%; height: 100%;
+           background: transparent;
+           z-index: -1;
+           display: none;
+       }
+       .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div id="starContainer" class="stars"></div>
+<div id="page1">
+<h1>Hey Armanku</h1>
+<img src="https://img.freepik.com/free-vector/cute-frog-sitting-lotus-leaf-cartoon-vector-icon-illustration-animal-nature-icon-isolated_138676-4357.jpg" alt="Frog" class="frog-img">
+<br>
+<button class="sun-button" onclick="goToSpace()">CLICK ME</button>
+</div>
+<div id="page2">
+<img src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter.jpg" alt="Jupiter" class="jupiter-img">
+<h1 class="stellar-text">Have a stellar day!</h1>
+</div>
+<script>
+       function goToSpace() {
+           // 1. Hide the frog page
+           document.getElementById('page1').classList.add('hidden');
+           // 2. Change background to dark space
+           document.body.style.backgroundColor = "#050510";
+           // 3. Show stars and Jupiter page
+           const page2 = document.getElementById('page2');
+           const stars = document.getElementById('starContainer');
+           page2.style.display = 'flex';
+           stars.style.display = 'block';
+           // Create some random stars
+           for (let i = 0; i < 100; i++) {
+               const star = document.createElement('div');
+               star.style.position = 'absolute';
+               star.style.width = '2px';
+               star.style.height = '2px';
+               star.style.backgroundColor = 'white';
+               star.style.top = Math.random() * 100 + '%';
+               star.style.left = Math.random() * 100 + '%';
+               star.style.borderRadius = '50%';
+               star.style.opacity = Math.random();
+               stars.appendChild(star);
+           }
+           // Trigger fade in
+           setTimeout(() => {
+               page2.style.opacity = '1';
+           }, 50);
+       }
+</script>
+</body>
+</html>
